@@ -1,6 +1,6 @@
 //! Small helpers shared across modules.
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::os::fd::AsFd;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -172,10 +172,10 @@ pub fn ensure_file(path: &Path, content: &str) -> Result<bool> {
 /// are written the way a user types them; every consumer needs the real
 /// path.
 pub fn expand_tilde(path: &Path) -> PathBuf {
-    if let Ok(rest) = path.strip_prefix("~") {
-        if let Some(home) = dirs::home_dir() {
-            return home.join(rest);
-        }
+    if let Ok(rest) = path.strip_prefix("~")
+        && let Some(home) = dirs::home_dir()
+    {
+        return home.join(rest);
     }
     path.to_path_buf()
 }
@@ -519,9 +519,10 @@ mod tests {
             Stdio::null(),
         )
         .expect_err("a missing program must be an Err");
-        assert!(err
-            .to_string()
-            .contains("pall8t-test-definitely-not-a-real-binary"));
+        assert!(
+            err.to_string()
+                .contains("pall8t-test-definitely-not-a-real-binary")
+        );
     }
 
     #[test]

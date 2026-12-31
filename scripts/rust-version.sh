@@ -17,7 +17,7 @@ set -eu
 
 FLAKE="${1:-flake.nix}"
 
-# `rust-bin.stable."1.96.0"` — the quoted version is the pin. Matched from
+# `rust-bin.stable."1.101.0"` — the quoted version is the pin. Matched from
 # the attribute path rather than by looking for any version-shaped string,
 # so an unrelated version elsewhere in the file cannot answer this.
 VERSION="$(

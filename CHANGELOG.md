@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Rust edition 2024, MSRV/toolchain 1.101.0, and current crate versions.**
+  Direct dependencies moved to their latest compatible releases, including
+  the `dirs` 5→7, `sha2` 0.10→0.11, and `toml` 0.8→1 major bumps. The
+  flake pin, `rust-version`, and `flake.lock` now name Rust 1.101.0.
+  `candidates` gained an explicit `use<>` capture list, which edition 2024
+  requires for `impl Trait` returns that do not capture the input
+  lifetimes. No runtime behavior changed.
+
 ### Fixed
 
 - **A birth time that comes and goes no longer resets the tab counters.**

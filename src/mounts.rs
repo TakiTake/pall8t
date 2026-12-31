@@ -10,7 +10,7 @@
 use crate::config::MountEntry;
 use crate::container::Mount;
 use crate::util::expand_tilde;
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::path::{Path, PathBuf};
 
 /// True if one path is the other or an ancestor of it — i.e. a mount at

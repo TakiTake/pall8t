@@ -98,19 +98,21 @@ mod tests {
         }
         fs::write(repo.join("f"), "x").unwrap();
         assert!(git(&repo, &["add", "f"]).expect("git could not be run"));
-        assert!(git(
-            &repo,
-            &[
-                "-c",
-                "user.email=t@example.com",
-                "-c",
-                "user.name=t",
-                "commit",
-                "-qm",
-                "seed",
-            ]
-        )
-        .expect("git could not be run"));
+        assert!(
+            git(
+                &repo,
+                &[
+                    "-c",
+                    "user.email=t@example.com",
+                    "-c",
+                    "user.name=t",
+                    "commit",
+                    "-qm",
+                    "seed",
+                ]
+            )
+            .expect("git could not be run")
+        );
 
         // herdr's own command shape: `git -C <repo> worktree add -b
         // <branch> <path> <base>`, with <path> under its worktrees root.
@@ -119,18 +121,20 @@ mod tests {
             .join("worktrees")
             .join("my-project")
             .join("feature-x");
-        assert!(git(
-            &repo,
-            &[
-                "worktree",
-                "add",
-                "-b",
-                "feature/x",
-                &checkout.display().to_string(),
-                "main",
-            ]
-        )
-        .expect("git could not be run"));
+        assert!(
+            git(
+                &repo,
+                &[
+                    "worktree",
+                    "add",
+                    "-b",
+                    "feature/x",
+                    &checkout.display().to_string(),
+                    "main",
+                ]
+            )
+            .expect("git could not be run")
+        );
 
         let got = main_git_dir(&checkout).expect(
             "a herdr-created worktree must resolve to the main repository's .git, \

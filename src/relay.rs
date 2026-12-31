@@ -27,7 +27,7 @@
 //! herdr installation itself; see [`classify`] for the split.
 
 use crate::util::epoch_secs;
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixListener, UnixStream};
@@ -856,10 +856,12 @@ mod tests {
             serde_json::from_str(&deny_response("req_9", "server.stop", Mode::Full)).unwrap();
         assert_eq!(resp["id"], "req_9", "the request id echoes back");
         assert_eq!(resp["error"]["code"], "sandbox_denied");
-        assert!(resp["error"]["message"]
-            .as_str()
-            .unwrap()
-            .contains("server.stop"));
+        assert!(
+            resp["error"]["message"]
+                .as_str()
+                .unwrap()
+                .contains("server.stop")
+        );
         assert!(resp.get("result").is_none());
     }
 

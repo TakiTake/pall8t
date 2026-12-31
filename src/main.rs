@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use clap::{Parser, Subcommand};
 use pall8t::{config, container, herdr, image, mounts, naming, worktree};
 use std::io::IsTerminal;
