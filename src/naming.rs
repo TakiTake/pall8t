@@ -133,11 +133,7 @@ fn tab_position(tabs: &[TabRow], tab_id: &str) -> Option<usize> {
 /// a placeholder letter.
 fn capped_to(name: &str, budget: usize) -> String {
     let cut = crate::util::cut_at(name, budget);
-    if cut.is_empty() {
-        "p".to_string()
-    } else {
-        cut
-    }
+    if cut.is_empty() { "p".to_string() } else { cut }
 }
 
 /// `<name>-<counter>`, with the *name* shortened if the pair would exceed
@@ -178,7 +174,7 @@ pub(crate) fn split_counter(s: &str) -> Option<(&str, usize)> {
 /// this version doesn't parse) gets the bare base — a name without the
 /// suffix still beats a pane id, and the collision counter still makes it
 /// unique.
-fn candidates(base: &str, tab_number: Option<usize>) -> impl Iterator<Item = String> {
+fn candidates(base: &str, tab_number: Option<usize>) -> impl Iterator<Item = String> + use<> {
     let first = first_candidate(base, tab_number);
     std::iter::once(first.clone())
         .chain((2..=COLLISION_TRIES).map(move |k| with_counter(&first, k)))
@@ -229,10 +225,10 @@ pub(crate) fn label_is_pall8t_own(label: &str, base: &str) -> bool {
     }
     // `<base>-<n>`, then `<base>-<n>-<k>`: at most two rebuilds, against
     // the sweep this replaced, which built 50 x COLLISION_TRIES strings.
-    if let Some((_, n)) = split_counter(label) {
-        if with_counter(base, n) == label {
-            return true;
-        }
+    if let Some((_, n)) = split_counter(label)
+        && with_counter(base, n) == label
+    {
+        return true;
     }
     split_counter(label)
         .and_then(|(head, _)| split_counter(head).map(|(_, n)| with_counter(base, n) == head))
@@ -310,8 +306,7 @@ fn parse_tabs(stdout: &str) -> Option<Vec<TabRow>> {
 fn parse_agent_names(stdout: &str) -> BTreeSet<String> {
     serde_json::from_str::<Envelope<AgentListResult>>(stdout)
         .ok()
-        .map(|e| e.result.agents.into_iter().filter_map(|a| a.name).collect())
-        .unwrap_or_default()
+        .map_or_default(|e| e.result.agents.into_iter().filter_map(|a| a.name).collect())
 }
 
 /// The labels every *other* tab currently wears, read out of the same
@@ -573,9 +568,7 @@ fn herdr<const N: usize>(bin: &str, args: [&str; N]) -> Result<String> {
 /// than blocking the run: picking a taken name only costs the agent half
 /// one rejected rename, which [`run_agent_namer`] retries past.
 fn live_agent_names(bin: &str) -> BTreeSet<String> {
-    herdr(bin, ["agent", "list"])
-        .map(|out| parse_agent_names(&out))
-        .unwrap_or_default()
+    herdr(bin, ["agent", "list"]).map_or_default(|out| parse_agent_names(&out))
 }
 
 /// Everything the one `tab.list` call this feature makes is asked for:

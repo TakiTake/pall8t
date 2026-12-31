@@ -331,12 +331,11 @@ fn parse_list_all(stdout: &str) -> Result<Vec<ContainerInfo>> {
             let labels = item
                 .pointer("/configuration/labels")
                 .and_then(Value::as_object)
-                .map(|map| {
+                .map_or_default(|map| {
                     map.iter()
                         .filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_string())))
                         .collect()
-                })
-                .unwrap_or_default();
+                });
             // Same rule one level down: an entry none of the three
             // identifier pointers matches means the schema moved under
             // us, and dropping it silently would shrink the inventory a
@@ -2111,10 +2110,16 @@ mod tests {
         // options through unchecked — on 1.2.2 a typo'd `-v src:dst:readonlyy`
         // mounts read-write in silence (ADR-0009). The exact strings are the
         // contract with another process, so they are asserted, not summarized.
-        assert!(argv
-            .contains(&"type=virtiofs,source=/Users/me/src/x,target=/Users/me/src/x".to_string()));
-        assert!(argv
-            .contains(&"type=virtiofs,source=/Users/me/.pall8t/home,target=/home/dev".to_string()));
+        assert!(
+            argv.contains(
+                &"type=virtiofs,source=/Users/me/src/x,target=/Users/me/src/x".to_string()
+            )
+        );
+        assert!(
+            argv.contains(
+                &"type=virtiofs,source=/Users/me/.pall8t/home,target=/home/dev".to_string()
+            )
+        );
         assert!(
             argv.contains(
                 &"type=virtiofs,source=/Users/me/src/lib,target=/Users/me/src/lib,ro".to_string()

@@ -300,10 +300,10 @@ fn seed_from_labels(labels: Option<&BTreeSet<String>>, base: &str) -> usize {
 fn number_in_label(label: &str, base: &str) -> Option<usize> {
     use crate::naming::{split_counter, with_counter};
     // `<base>-<n>`, the name a run writes when nothing else holds it.
-    if let Some((_, n)) = split_counter(label) {
-        if with_counter(base, n) == label {
-            return Some(n);
-        }
+    if let Some((_, n)) = split_counter(label)
+        && with_counter(base, n) == label
+    {
+        return Some(n);
     }
     // `<base>-<n>-<k>`, the same name after the collision walk bumped it.
     // The number that identifies the tab is still the first one.

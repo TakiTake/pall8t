@@ -8,7 +8,7 @@ on:
 jobs:
   # Every toolchain below comes from `scripts/rust-version.sh`, which reads
   # the pin out of flake.nix. Before that, CI and release installed a
-  # moving `stable` while developers built on the flake's 1.96.0 — so the
+  # moving `stable` while developers built on the flake's 1.101.0 — so the
   # compiler that gated a change was never the one that produced it, and
   # the release binary was built by a third (issue #91).
   test:

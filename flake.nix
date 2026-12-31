@@ -40,7 +40,7 @@
         # tooling; the aarch64-apple-darwin std backs scripts/lint.sh's
         # cross-target clippy gate on cfg(target_os = "macos") code, which
         # would otherwise be invisible when linting from Linux.
-        rust-toolchain = pkgs.rust-bin.stable."1.96.0".default.override {
+        rust-toolchain = pkgs.rust-bin.stable."1.101.0".default.override {
           extensions = [ "rust-analyzer" "rust-src" ];
           targets = [ "aarch64-apple-darwin" ];
         };

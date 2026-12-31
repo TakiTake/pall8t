@@ -2,7 +2,7 @@ use crate::{
     config::{self, Config},
     container, util,
 };
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use std::path::{Component, Path, PathBuf};
 
 /// The image `pall8t run`/`build` resolves to for a project directory.

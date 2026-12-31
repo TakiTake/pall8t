@@ -1,11 +1,11 @@
 [package]
 name = "pall8t"
 version = "0.7.0"
-edition = "2021"
+edition = "2024"
 # Also clippy's MSRV (read from package.rust-version since clippy 1.72), so
 # lints won't suggest APIs newer than this. Keep in sync with the toolchain
 # pin in flake.nix (which both `nix develop` and the dev image install from).
-rust-version = "1.96"
+rust-version = "1.101"
 description = "Run AI coding agents in apple/container sandboxes — a headless sandbox runner"
 license = "MIT"
 repository = "https://github.com/TakiTake/pall8t"
@@ -32,16 +32,16 @@ similar_names = "allow"
 [dependencies]
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
-dirs = "5"
+dirs = "7"
 libc = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
-toml = "0.8"
+sha2 = "0.11"
+toml = "1"
 
 [dev-dependencies]
 # Property tests (docs/testing.md, "Properties with a reference model"). Only
 # `std`: the defaults add `fork`/`timeout` (a process-forking runner, via
 # rusty-fork and tempfile) and `bit-set`, none of which this suite uses.
-# `std` itself still brings `regex-syntax` (proptest 1.11), so that one stays.
+# `std` itself still brings `regex-syntax` (proptest 1.12), so that one stays.
 proptest = { version = "1", default-features = false, features = ["std"] }
